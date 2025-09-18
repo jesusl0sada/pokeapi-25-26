@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pokédex Aesthetic</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="pokedex">
+      <div class="pokedex-deco">
+        <svg class="pokeball" viewBox="0 0 100 100" width="96" height="96">
+          <circle cx="50" cy="50" r="45" fill="#fff" />
+          <path d="M5 50a45 45 0 0 0 90 0" fill="#ef5350" />
+          <circle cx="50" cy="50" r="14" fill="#fff" />
+          <circle cx="50" cy="50" r="8" fill="#0b0b0b" />
+        </svg>
+      </div>
+      <header class="pokedex-header">
+        <div class="logo">
+          <h1>Pokédex</h1>
+          <span class="subtitle">Aesthetic edition</span>
+        </div>
+        <div class="controls">
+          <input id="search" placeholder="Buscar Pokémon por nombre..." aria-label="Buscar Pokémon" />
+          <div class="control-actions">
+            <label for="imgMode">Imagen:</label>
+            <select id="imgMode">
+              <option value="artwork">Artwork</option>
+              <option value="sprite">Sprite</option>
+              <option value="shiny">Shiny</option>
+              <option value="animated">Animated</option>
+            </select>
+            <label for="typeToggle">Tipo:</label>
+            <div class="type-filter">
+              <button id="typeToggle" aria-haspopup="listbox" aria-expanded="false">Todos ▾</button>
+              <div id="typePanel" class="type-panel hidden" role="listbox" aria-label="Seleccionar tipo"></div>
+            </div>
+            <button id="showFavorites">Favoritos</button>
+            <button id="gameWho">¿Quién es?</button>
+            <button id="gameMem">Memory</button>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section id="results" class="grid"></section>
+      </main>
+
+    <div id="animationLayer" class="animation-layer" aria-hidden="true"></div>
+
+      <footer class="pokedex-footer">Made with ❤️ by trainer</footer>
+    </div>
+
+    <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-content">
+        <button id="closeModal" class="close">×</button>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
